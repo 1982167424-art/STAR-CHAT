@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const API_ENDPOINT = 'https://platform.aitools.cfd/api/v1/chat/completions';
-const API_KEY = 'sk-13dd13361ae848a6b026fee63210e558';
-const MODEL = 'Gpt-Oss-20B';
+const API_ENDPOINT = process.env.AI_API_ENDPOINT || 'https://platform.aitools.cfd/api/v1/chat/completions';
+const API_KEY = process.env.AI_API_KEY;
+const MODEL = process.env.AI_MODEL || 'Gpt-Oss-20B';
 
 export async function POST(request: NextRequest) {
   try {
